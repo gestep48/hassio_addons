@@ -1283,7 +1283,7 @@ static int acurite_optimus_decode(r_device *decoder, bitbuffer_t *bitbuffer, uin
         /* clang-format on */
     }
     else if (message_type == ACURITE_MSGTYPE_OPTIMUS_6N1_WINDDIR_RAINFALL) {
-		float wind_dir = acurite_5n1_winddirections[bb[4] & 0x0f] * 22.5f;
+		float wind_dir = ((bb[4] & 0x3F) << 3) | ((bb[5] & 0x70) >> 4); // full-degree wind direction (Detlef / ProfBoc75, #3729)
         int raincounter = ((bb[5] & 0x03) << 7) | (bb[6] & 0x7F);
         // 2026-11-17: counter is 0.0025 in per count, not 0.01 in (0.01 read 4x high vs the
         // display: +3.76 in decoded vs 0.93 in on the display for the same day). 9 bits, wraps at 1.28 in.
